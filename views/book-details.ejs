@@ -1,0 +1,87 @@
+
+<%- include("partials/header", { title }) %>
+
+<main class="container details-page">
+
+  <a href="/" class="back-link">← Back to Library</a>
+
+  <section class="details-layout">
+
+    <div class="details-cover">
+      <% if (book.isbn) { %>
+        <img
+          src="https://covers.openlibrary.org/b/isbn/<%= encodeURIComponent(book.isbn) %>-L.jpg"
+          alt="<%= book.title %> cover"
+        >
+      <% } else { %>
+        <div class="cover-placeholder">
+          <span>BOOKNOTES.</span>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="details-content">
+
+      <span class="section-eyebrow">BOOK DETAILS</span>
+
+      <h1><%= book.title %></h1>
+
+      <p class="details-author">
+        by <%= book.author || "Unknown Author" %>
+      </p>
+
+      <div class="details-rating">
+        <span class="star">★</span>
+        <strong><%= book.rating || "Not rated" %></strong>
+        <% if (book.rating) { %>
+          <span>/ 5</span>
+        <% } %>
+      </div>
+
+      <div class="details-meta">
+        <% if (book.date_read) { %>
+          <p>
+            <span>DATE READ</span>
+            <%= new Date(book.date_read).toLocaleDateString("en-GB") %>
+          </p>
+        <% } %>
+
+        <% if (book.isbn) { %>
+          <p>
+            <span>ISBN</span>
+            <%= book.isbn %>
+          </p>
+        <% } %>
+      </div>
+
+      <div class="details-review">
+        <span class="section-eyebrow">PERSONAL NOTES</span>
+
+        <p>
+          <%= book.review || "No personal notes added for this book yet." %>
+        </p>
+      </div>
+
+      <div class="details-actions">
+        <a href="/books/<%= book.id %>/edit" class="submit-button">
+          Edit Book
+        </a>
+
+        <form
+          action="/books/<%= book.id %>/delete"
+          method="POST"
+          onsubmit="return confirm('Are you sure you want to delete this book?')"
+        >
+          <button type="submit" class="delete-button">
+            Delete Book
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<%- include("partials/footer") %>

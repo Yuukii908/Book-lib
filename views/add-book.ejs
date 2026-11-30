@@ -1,0 +1,107 @@
+
+<%- include("partials/header", { title }) %>
+
+<main class="container form-page">
+
+  <div class="form-heading">
+    <span class="section-eyebrow">YOUR PERSONAL ARCHIVE</span>
+    <h1>Add a new <span>story.</span></h1>
+    <p>Keep track of the books you've read and the thoughts they left behind.</p>
+  </div>
+
+  <form action="/books" method="POST" class="book-form">
+
+    <div class="form-group">
+      <label for="title">Book Title *</label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        placeholder="Enter book title"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="author">Author</label>
+      <input
+        type="text"
+        id="author"
+        name="author"
+        placeholder="Enter author's name"
+      >
+    </div>
+
+   
+<div class="form-group">
+  <label for="isbn">ISBN</label>
+
+  <div class="isbn-search">
+    <input
+      type="text"
+      id="isbn"
+      name="isbn"
+      placeholder="Enter ISBN number"
+    >
+
+    <button type="button" id="search-book">
+      Search
+    </button>
+  </div>
+
+  <small id="search-message">
+    Enter an ISBN to find book information automatically.
+  </small>
+</div>
+
+<div id="book-preview" class="book-preview hidden">
+  <img id="preview-cover" src="" alt="Book cover">
+
+  <div>
+    <span class="section-eyebrow">BOOK PREVIEW</span>
+    <h3 id="preview-title"></h3>
+    <p id="preview-author"></p>
+  </div>
+</div>
+
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="rating">Your Rating</label>
+        <select id="rating" name="rating">
+          <option value="">Not rated</option>
+          <option value="1">1 - Poor</option>
+          <option value="2">2 - Fair</option>
+          <option value="3">3 - Good</option>
+          <option value="4">4 - Very Good</option>
+          <option value="5">5 - Excellent</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="date_read">Date Finished</label>
+        <input type="date" id="date_read" name="date_read">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="review">Your Notes & Review</label>
+      <textarea
+        id="review"
+        name="review"
+        rows="6"
+        placeholder="What did you learn? What stayed with you?"
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <a href="/" class="cancel-button">Cancel</a>
+      <button type="submit" class="submit-button">
+        Save to Library <span>↗</span>
+      </button>
+    </div>
+
+  </form>
+</main>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,98 @@
+
+<%- include("partials/header", { title }) %>
+
+<main class="container form-page">
+
+  <div class="form-heading">
+    <span class="section-eyebrow">UPDATE YOUR ARCHIVE</span>
+    <h1>Edit this <span>story.</span></h1>
+    <p>Update your reading experience and personal notes.</p>
+  </div>
+
+  <form
+    action="/books/<%= book.id %>/edit"
+    method="POST"
+    class="book-form"
+  >
+
+    <div class="form-group">
+      <label for="title">Book Title *</label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        value="<%= book.title %>"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="author">Author</label>
+      <input
+        type="text"
+        id="author"
+        name="author"
+        value="<%= book.author || '' %>"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="isbn">ISBN</label>
+      <input
+        type="text"
+        id="isbn"
+        name="isbn"
+        value="<%= book.isbn || '' %>"
+      >
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="rating">Your Rating</label>
+        <select id="rating" name="rating">
+          <option value="">Not rated</option>
+
+          <% for (let i = 1; i <= 5; i++) { %>
+            <option
+              value="<%= i %>"
+              <%= Number(book.rating) === i ? "selected" : "" %>
+            >
+              <%= i %> - <%= ["", "Poor", "Fair", "Good", "Very Good", "Excellent"][i] %>
+            </option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="date_read">Date Finished</label>
+        <input
+          type="date"
+          id="date_read"
+          name="date_read"
+          value="<%= book.date_read ? new Date(book.date_read).toISOString().slice(0, 10) : '' %>"
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="review">Your Notes & Review</label>
+      <textarea
+        id="review"
+        name="review"
+        rows="6"
+      ><%= book.review || "" %></textarea>
+    </div>
+
+    <div class="form-actions">
+      <a href="/books/<%= book.id %>" class="cancel-button">Cancel</a>
+
+      <button type="submit" class="submit-button">
+        Update Book ↗
+      </button>
+    </div>
+
+  </form>
+
+</main>
+
+<%- include("partials/footer") %>

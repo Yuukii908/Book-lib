@@ -1,0 +1,340 @@
+
+<%- include("partials/header", { title }) %>
+
+<main class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                PERSONAL READING JOURNAL
+            </div>
+
+            <h1>
+                Stories worth<br>
+                <span>remembering.</span>
+            </h1>
+
+            <p>
+                A personal archive of books I've read,
+                ideas I've discovered, and thoughts
+                I want to keep.
+            </p>
+
+            <a href="/books/new" class="hero-button">
+                Start Your Collection
+                <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="hero-decoration">
+            <span>READ.</span>
+            <span>REFLECT.</span>
+            <span>REMEMBER.</span>
+        </div>
+    </section>
+
+
+    <!-- STATISTICS -->
+    <section class="overview">
+
+        <div class="overview-header">
+            <span>YOUR READING JOURNEY</span>
+            <span>PERSONAL ARCHIVE</span>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">TOTAL BOOKS</span>
+               <h2><%= totalLibraryBooks %></h2>
+                <span class="stat-description">
+                    Books in your collection
+                </span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">FIVE STAR READS</span>
+                <h2><%= fiveStarBooks %></h2>
+                <span class="stat-description">
+                    Your favorite discoveries
+                </span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">AVERAGE RATING</span>
+                <h2><%= averageRating %></h2>
+                <span class="stat-description">
+                    Across rated books
+                </span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LIBRARY -->
+    <section class="library-section">
+
+        <!-- LIBRARY HEADING -->
+        <div class="library-heading">
+
+            <div>
+                <span class="section-eyebrow">
+                    THE COLLECTION
+                </span>
+
+                <h2>My Library<span>.</span></h2>
+            </div>
+
+            <div class="library-meta">
+                <span><%= totalBooks %> BOOKS</span>
+                <span class="meta-dot"></span>
+                <span>PERSONAL ARCHIVE</span>
+            </div>
+
+        </div>
+
+
+        <!-- TOOLBAR -->
+        <div class="library-toolbar">
+
+            <div>
+                <h2>Your Library</h2>
+                <p>All the stories you've collected.</p>
+            </div>
+
+            <form action="/" method="GET" class="sort-form">
+
+                <label for="sort">Sort by</label>
+
+                <select name="sort" id="sort"
+                    onchange="this.form.submit()">
+
+                    <option value="recent" <%= currentSort === "recent" ? "selected" : "" %>>
+                        Recently Read
+                    </option>
+
+                    <option value="oldest" <%= currentSort === "oldest" ? "selected" : "" %>>
+                        Oldest Read
+                    </option>
+
+                    <option value="highest" <%= currentSort === "highest" ? "selected" : "" %>>
+                        Highest Rated
+                    </option>
+
+                    <option value="lowest" <%= currentSort === "lowest" ? "selected" : "" %>>
+                        Lowest Rated
+                    </option>
+
+                    <option value="title" <%= currentSort === "title" ? "selected" : "" %>>
+                        Title A–Z
+                    </option>
+
+                </select>
+
+                <input type="hidden" name="search" value="<%= search %>">
+                <input type="hidden" name="rating" value="<%= currentRating %>">
+
+            </form>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="library-filters">
+
+            <form action="/" method="GET" class="search-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search title, author, or ISBN..."
+                    value="<%= search %>"
+                >
+
+                <input type="hidden" name="sort" value="<%= currentSort %>">
+                <input type="hidden" name="rating" value="<%= currentRating %>">
+
+                <button type="submit">Search</button>
+
+            </form>
+
+
+            <form action="/" method="GET" class="rating-filter">
+
+                <input type="hidden" name="search" value="<%= search %>">
+                <input type="hidden" name="sort" value="<%= currentSort %>">
+
+                <select name="rating" onchange="this.form.submit()">
+
+                    <option value="">All Ratings</option>
+
+                    <option value="5" <%= currentRating === "5" ? "selected" : "" %>>
+                        5 Stars
+                    </option>
+
+                    <option value="4" <%= currentRating === "4" ? "selected" : "" %>>
+                        4 Stars
+                    </option>
+
+                    <option value="3" <%= currentRating === "3" ? "selected" : "" %>>
+                        3 Stars
+                    </option>
+
+                    <option value="2" <%= currentRating === "2" ? "selected" : "" %>>
+                        2 Stars
+                    </option>
+
+                    <option value="1" <%= currentRating === "1" ? "selected" : "" %>>
+                        1 Star
+                    </option>
+
+                </select>
+
+            </form>
+
+        </div>
+
+
+        <!-- RESULT COUNTER -->
+        <div class="library-result-info">
+
+            <p>
+                <% if (search || currentRating) { %>
+
+                    Found <strong><%= totalBooks %></strong> books
+
+                    <% if (search) { %>
+                        for "<strong><%= search %></strong>"
+                    <% } %>
+
+                <% } else { %>
+
+                    Showing <strong><%= totalBooks %></strong> books
+
+                <% } %>
+            </p>
+
+            <% if (search || currentRating) { %>
+                <a href="/">Clear filters ↗</a>
+            <% } %>
+
+        </div>
+
+
+        <!-- BOOK GRID OR EMPTY STATE -->
+        <% if (books.length > 0) { %>
+
+            <div class="books-grid">
+
+                <% books.forEach((book, index) => { %>
+
+                    <article class="book-card">
+
+                        <div class="book-cover">
+
+                            <% if (book.isbn) { %>
+
+                                <img
+                                    src="https://covers.openlibrary.org/b/isbn/<%= encodeURIComponent(book.isbn) %>-L.jpg"
+                                    alt="<%= book.title %> cover"
+                                    onerror="this.style.display='none'"
+                                >
+
+                            <% } else { %>
+
+                                <div class="cover-placeholder">
+                                    <span>BOOKNOTES.</span>
+                                </div>
+
+                            <% } %>
+
+                            <span class="book-index">
+                                <%= String(index + 1).padStart(2, "0") %>
+                            </span>
+
+                        </div>
+
+
+                        <div class="book-info">
+
+                            <h3><%= book.title %></h3>
+
+                            <p class="book-author">
+                                <%= book.author || "Unknown Author" %>
+                            </p>
+
+                            <div class="book-rating">
+
+                                <span class="star">★</span>
+
+                                <span>
+                                    <%= book.rating || "N/A" %>
+                                </span>
+
+                                <span class="rating-out">/ 5</span>
+
+                            </div>
+
+                            <p class="book-review">
+                                <%= book.review || "No personal notes yet." %>
+                            </p>
+
+                            <a href="/books/<%= book.id %>" class="book-details-link">
+                                View Details ↗
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="empty-state">
+
+                <div class="empty-icon">✳</div>
+
+                <% if (search || currentRating) { %>
+
+                    <h3>No books found.</h3>
+
+                    <p>
+                        We couldn't find any books matching your search or filter.
+                        Try another keyword or clear your filters.
+                    </p>
+
+                    <a href="/" class="empty-action">
+                        Clear Filters
+                    </a>
+
+                <% } else { %>
+
+                    <h3>Your story starts here.</h3>
+
+                    <p>
+                        Add your first book to begin your collection.
+                    </p>
+
+                    <a href="/books/new" class="empty-action">
+                        + Add your first book
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+</main>
+
+<%- include("partials/footer") %>
